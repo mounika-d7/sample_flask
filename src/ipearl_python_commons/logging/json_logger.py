@@ -63,7 +63,7 @@ class JsonLogger:
         claims = user_claims.get()
         if claims:
             final_identifiers["user_id"] = claims.sub
-        final_identifiers["request_id"] = request_id.get()
+        final_identifiers["request_id"] = request_id.get() or ""
         if log_identifiers:
             final_identifiers.update(log_identifiers)
         return final_identifiers

@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, FastAPI
 from starlette.middleware import Middleware
 
 from ipearl_python_commons.common_context import http_client_session
-from ipearl_python_commons.middleware.jwt_middleware import JwtAsgiMiddleware
+from ipearl_python_commons.middleware.auth_middleware import AuthAsgiMiddleware
 from ipearl_python_commons.middleware.track_req_middleware import TrackRequestMiddleware
 
 
@@ -38,9 +38,15 @@ class BaseService(ABC):
     """
 
     def __init__(self):
-        self.api_router = APIRouter(
-            prefix="/api",
+        self.internal_api_router = APIRouter(
+            prefix="/internal",
             dependencies=[Depends(lambda request: http_client_session.set(request.app.state.http_client_session))],
+            tags=["Internal"],
+        )
+        self.public_api_router = APIRouter(
+            prefix="/public",
+            dependencies=[Depends(lambda request: http_client_session.set(request.app.state.http_client_session))],
+            tags=["Public"],
         )
 
     @abstractmethod
@@ -56,12 +62,13 @@ class BaseService(ABC):
             lifespan=lifespan,
             middleware=[
                 Middleware(TrackRequestMiddleware),
-                Middleware(JwtAsgiMiddleware),
+                Middleware(AuthAsgiMiddleware),
             ],
         )
         app.add_api_route("/health", self._health, methods=["GET"], tags=["Health"])
         self.setup_routes()
-        app.include_router(self.api_router)
+        app.include_router(self.internal_api_router)
+        app.include_router(self.public_api_router)
         return app
 
     def start(self, host: str = "127.0.0.1", port: int = 8080):

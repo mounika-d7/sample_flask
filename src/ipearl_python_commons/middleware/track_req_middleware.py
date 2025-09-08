@@ -38,7 +38,7 @@ class TrackRequestMiddleware:
         async def send_with_req_id(message: Message):
             if message["type"] == "http.response.start":
                 headers = MutableHeaders(scope=message)
-                headers["X-Request-ID"] = request_id.get()
+                headers["X-Request-ID"] = request_id.get() # type: ignore
             await send(message)
 
         await self.app(scope, receive, send_with_req_id)
