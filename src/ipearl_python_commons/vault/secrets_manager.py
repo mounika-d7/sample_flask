@@ -28,8 +28,7 @@ class _SecretsManager:
             Raises a custom error if the secret is not found.
     """
 
-    def __init__(self):
-        config = SecretsManagerConfig()
+    def __init__(self, *, config: SecretsManagerConfig = SecretsManagerConfig()):
         secrets_manager_client = client("secretsmanager", region_name=config.region)
 
         _logger.debug("Populating secret store from secrets manager")

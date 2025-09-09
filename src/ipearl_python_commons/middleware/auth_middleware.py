@@ -4,16 +4,14 @@ from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from ipearl_python_commons.common_context import jwt_token, user_claims
-from ipearl_python_commons.configs.internal_auth_config import InternalAuthConfig
 from ipearl_python_commons.types.base_service_exception import BaseServiceError
-from ipearl_python_commons.utils.jwt_utils import JwtUtils
+from ipearl_python_commons.utils.auth_utils import AuthUtils
 
 
 class AuthAsgiMiddleware:
-    def __init__(self, app: ASGIApp):
+    def __init__(self, app: ASGIApp, *, auth_utils: AuthUtils = AuthUtils()):
         self.app = app
-        self.jwt_utils = JwtUtils()
-        self.internal_auth_config = InternalAuthConfig()
+        self.auth_utils = auth_utils
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         """
@@ -47,7 +45,7 @@ class AuthAsgiMiddleware:
 
         if path.startswith("/internal"):
             api_key = headers.get("X-Internal-API-Key", "").strip()
-            if api_key != self.internal_auth_config.api_key.get_secret_value():
+            if not self.auth_utils.validate_api_key(api_key=api_key):
                 response = JSONResponse(
                     content={"error": "User not authorized"},
                     status_code=status.HTTP_401_UNAUTHORIZED,
@@ -63,11 +61,11 @@ class AuthAsgiMiddleware:
                 )
                 return await response(scope, receive, send)
 
-            token = token.removeprefix("bearer").strip()
+            token = token.removeprefix("Bearer").strip()
             jwt_token.set(token)
 
             try:
-                claims = self.jwt_utils.get_validated_claims(token)
+                claims = self.auth_utils.get_validated_claims(token)
                 user_claims.set(claims)
             except BaseServiceError:
                 response = JSONResponse(

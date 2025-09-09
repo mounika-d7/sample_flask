@@ -8,7 +8,7 @@ from ipearl_python_commons.common_context import http_client_session
 from ipearl_python_commons.configs.rest_client_config import RestClientConfig
 from ipearl_python_commons.exceptions import PythonCommonsError
 from ipearl_python_commons.logging.json_logger import JsonLogger
-from ipearl_python_commons.utils.rest_client_utils import RestClientUtils
+from ipearl_python_commons.utils.rest_client_utils import build_final_headers
 
 _logger = JsonLogger(__name__)
 
@@ -23,11 +23,16 @@ class RestClient:
         is_internal_api (bool): Flag indicating if the API is internal.
     """
 
-    def __init__(self, base_url: str, config: RestClientConfig, *, is_internal_api: bool):
+    def __init__(
+        self,
+        *,
+        base_url: str,
+        is_internal_api: bool,
+        config: RestClientConfig = RestClientConfig(),
+    ):
         self.base_url = base_url
         self.config = config
         self.is_internal_api = is_internal_api
-        self.utils = RestClientUtils()
 
     async def get(self, path: str, **kwargs: Any) -> dict[str, Any] | str:
         """
@@ -48,7 +53,9 @@ class RestClient:
             error = PythonCommonsError.IPEARL_0006.value
             _logger.exception(error.error_message)
             raise error
-        final_headers = self.utils.build_final_headers(kwargs.get("headers", {}), is_internal_api=self.is_internal_api)
+        final_headers = build_final_headers(
+            headers=kwargs.get("headers", {}), is_internal_api=self.is_internal_api
+        )
         _logger.debug(
             "Sending GET request",
             additional_fields={"url": f"{self.base_url}{path}"},
@@ -111,7 +118,9 @@ class RestClient:
             error = PythonCommonsError.IPEARL_0006.value
             _logger.exception(error.error_message)
             raise error
-        final_headers = self.utils.build_final_headers(kwargs.get("headers", {}), is_internal_api=self.is_internal_api)
+        final_headers = build_final_headers(
+            headers=kwargs.get("headers", {}), is_internal_api=self.is_internal_api
+        )
         _logger.debug(
             "Sending POST request",
             additional_fields={
@@ -178,7 +187,9 @@ class RestClient:
             error = PythonCommonsError.IPEARL_0006.value
             _logger.exception(error.error_message)
             raise error
-        final_headers = self.utils.build_final_headers(kwargs.get("headers", {}), is_internal_api=self.is_internal_api)
+        final_headers = build_final_headers(
+            headers=kwargs.get("headers", {}), is_internal_api=self.is_internal_api
+        )
         _logger.debug(
             "Sending PUT request",
             additional_fields={
@@ -244,7 +255,9 @@ class RestClient:
             error = PythonCommonsError.IPEARL_0006.value
             _logger.exception(error.error_message)
             raise error
-        final_headers = self.utils.build_final_headers(kwargs.get("headers", {}), is_internal_api=self.is_internal_api)
+        final_headers = build_final_headers(
+            headers=kwargs.get("headers", {}), is_internal_api=self.is_internal_api
+        )
         _logger.debug(
             "Sending DELETE request",
             additional_fields={
