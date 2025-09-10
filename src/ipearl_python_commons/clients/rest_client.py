@@ -34,7 +34,7 @@ class RestClient:
         self.config = config
         self.is_internal_api = is_internal_api
 
-    async def get(self, path: str, **kwargs: Any) -> dict[str, Any] | str:
+    async def get(self, path: str, **kwargs: Any):
         """
         Sends an asynchronous HTTP GET request to the specified path.
 
@@ -69,14 +69,7 @@ class RestClient:
                     timeout=ClientTimeout(total=self.config.timeout),
                 ) as response:
                     response.raise_for_status()
-                    try:
-                        response_payload = await response.json()
-                    except (ContentTypeError, JSONDecodeError) as e:
-                        _logger.warning(
-                            "Failed parsing response as JSON, using fallback",
-                            additional_fields={"actual_error": str(e)},
-                        )
-                        response_payload = await response.text()
+                    response_payload = await response.json()
                     _logger.debug(
                         "Received response",
                         additional_fields={
@@ -99,7 +92,7 @@ class RestClient:
         _logger.exception(error.error_message)
         raise error
 
-    async def post(self, path: str, **kwargs: Any) -> dict[str, Any] | str:
+    async def post(self, path: str, **kwargs: Any):
         """
         Sends an asynchronous HTTP POST request to the specified path.
 
@@ -138,14 +131,7 @@ class RestClient:
                     timeout=ClientTimeout(total=self.config.timeout),
                 ) as response:
                     response.raise_for_status()
-                    try:
-                        response_payload = await response.json()
-                    except (ContentTypeError, JSONDecodeError) as e:
-                        _logger.warning(
-                            "Failed parsing response as JSON, using fallback",
-                            additional_fields={"actual_error": str(e)},
-                        )
-                        response_payload = await response.text()
+                    response_payload = await response.json()
                     _logger.debug(
                         "Received response",
                         additional_fields={
@@ -168,7 +154,7 @@ class RestClient:
         _logger.exception(error.error_message)
         raise error
 
-    async def put(self, path: str, **kwargs: Any) -> dict[str, Any] | str:
+    async def put(self, path: str, **kwargs: Any):
         """
         Sends an asynchronous HTTP PUT request to the specified path.
 
@@ -206,14 +192,7 @@ class RestClient:
                     timeout=ClientTimeout(total=self.config.timeout),
                 ) as response:
                     response.raise_for_status()
-                    try:
-                        response_payload = await response.json()
-                    except (ContentTypeError, JSONDecodeError) as e:
-                        _logger.warning(
-                            "Failed parsing response as JSON, using fallback",
-                            additional_fields={"actual_error": str(e)},
-                        )
-                        response_payload = await response.text()
+                    response_payload = await response.json()
                     _logger.debug(
                         "Received response",
                         additional_fields={
@@ -236,7 +215,7 @@ class RestClient:
         _logger.exception(error.error_message)
         raise error
 
-    async def delete(self, path: str, **kwargs: Any) -> dict[str, Any] | str:
+    async def delete(self, path: str, **kwargs: Any):
         """
         Sends an asynchronous HTTP DELETE request to the specified path.
 
@@ -273,14 +252,7 @@ class RestClient:
                     timeout=ClientTimeout(total=self.config.timeout),
                 ) as response:
                     response.raise_for_status()
-                    try:
-                        response_payload = await response.json()
-                    except (ContentTypeError, JSONDecodeError) as e:
-                        _logger.warning(
-                            "Failed parsing response as JSON, using fallback",
-                            additional_fields={"actual_error": str(e)},
-                        )
-                        response_payload = await response.text()
+                    response_payload = await response.json()
                     _logger.debug(
                         "Received response",
                         additional_fields={
