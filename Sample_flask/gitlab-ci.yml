@@ -1,5 +1,6 @@
 stages:
   - test
+  - deploy
 
 test_flask_app:
   image: python:3.10
@@ -9,3 +10,9 @@ test_flask_app:
     - pip install -r requirements.txt
   script:
     - pytest
+
+deploy_to_render:
+  stage: deploy
+  script:
+    - echo "Deploy manually via Render dashboard or API"
+  when: manual
