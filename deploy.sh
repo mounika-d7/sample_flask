@@ -20,6 +20,8 @@ pip install -r requirements.txt
 
 # Restart the Flask app (adjust this based on your setup)
 echo "Restarting Flask app..."
-sudo systemctl restart flask-app.service
+# sudo systemctl restart flask-app.service
+systemctl --user restart flask-app.service
+
 
 echo "Deployment complete!"
