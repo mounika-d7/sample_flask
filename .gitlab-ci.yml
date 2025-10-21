@@ -1,7 +1,22 @@
 stages:
   - test
+  - deploy
 
-test_job:
+test_flask_app:
+  image: python:$PYTHON_VERSION
   stage: test
+  before_script:
+    - pip install --upgrade pip
+    - pip install -r requirements.txt
   script:
-    - echo "✅ Pipeline is working!"
+    - pytest
+
+deploy_app:
+  stage: deploy
+  script:
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "bash $DEPLOY_PATH/deploy.sh"
+  only:
+    - main
