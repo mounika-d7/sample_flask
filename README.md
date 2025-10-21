@@ -1,3 +1,4 @@
+<<<<<<< README.md
 # ipearl-python-commons
 
 Common library for all python services
@@ -13,4 +14,3 @@ Common library for all python services
 ```console
 pip install ipearl-python-commons
 ```
-
