@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Navigate to your project directory
-cd /home/mounika/sample_flask || {
+cd /home/mounika/sample_flask/Sample_flask || {
   echo "Project directory not found!"
   exit 1
 }
