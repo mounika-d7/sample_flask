@@ -27,7 +27,8 @@
 #     - master
 stages:
   - test
-
+only:
+  - master
 test_job:
   stage: test
   script:
