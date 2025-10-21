@@ -8,7 +8,7 @@ stages:
   - deploy
 
 test_flask_app:
-  image: python:3.10
+  image: python:$PYTHON_VERSION
   stage: test
   before_script:
     - pip install --upgrade pip
@@ -16,8 +16,12 @@ test_flask_app:
   script:
     - pytest
 
-deploy_to_render:
+deploy_app:
   stage: deploy
   script:
-    - echo "Deploy manually via Render dashboard or API"
-  when: manual
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "bash $DEPLOY_PATH/deploy.sh"
+  only:
+    - master
