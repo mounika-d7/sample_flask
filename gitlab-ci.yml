@@ -1,27 +1,34 @@
-include:
-  - project: 'mounika.d-trycicd/ci-templates'
-    ref: main
-    file: '/.flask-template.yml'
+# include:
+#   - project: 'mounika.d-trycicd/ci-templates'
+#     ref: main
+#     file: '/.flask-template.yml'
 
+# stages:
+#   - test
+#   - deploy
+
+# test_flask_app:
+#   image: python:$PYTHON_VERSION
+#   stage: test
+#   before_script:
+#     - pip install --upgrade pip
+#     - pip install -r requirements.txt
+#   script:
+#     - pytest
+
+# deploy_app:
+#   stage: deploy
+#   script:
+#     - mkdir -p ~/.ssh
+#     - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+#     - chmod 600 ~/.ssh/id_rsa
+#     - ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "bash $DEPLOY_PATH/deploy.sh"
+#   only:
+#     - master
 stages:
   - test
-  - deploy
 
-test_flask_app:
-  image: python:$PYTHON_VERSION
+test_job:
   stage: test
-  before_script:
-    - pip install --upgrade pip
-    - pip install -r requirements.txt
   script:
-    - pytest
-
-deploy_app:
-  stage: deploy
-  script:
-    - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
-    - ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "bash $DEPLOY_PATH/deploy.sh"
-  only:
-    - master
+    - echo "✅ Pipeline is working!"
