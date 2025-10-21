@@ -41,8 +41,8 @@ pip install -r requirements.txt
 
 # Restart the Flask app
 echo "Restarting Flask app..."
-systemctl --user restart flask-app.service || {
-  echo "❌ Failed to restart flask-app.service. Is it created and enabled?"
+systemctl --user restart sample_flask.service || {
+  echo "❌ Failed to restart sample_flask.service. Is it created and enabled?"
   exit 1
 }
 
