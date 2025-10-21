@@ -1,16 +1,9 @@
-<<<<<<< README.md
-# ipearl-python-commons
+# Sample Flask App
 
-Common library for all python services
+A minimal Flask application with GitLab CI/CD integration.
 
------
+## Run Locally
 
-## Table of Contents
-
-- [Installation](#installation)
-
-## Installation
-
-```console
-pip install ipearl-python-commons
-```
+```bash
+pip install -r requirements.txt
+python app.py
