@@ -33,4 +33,4 @@ test_job:
   script:
     - echo "✅ Pipeline is working!"
   only:
-  - master
+  - main
