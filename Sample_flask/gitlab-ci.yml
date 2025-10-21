@@ -1,3 +1,8 @@
+include:
+  - project: 'mounika.d-trycicd/ci-templates'
+    ref: main
+    file: '/.flask-template.yml'
+
 stages:
   - test
   - deploy
