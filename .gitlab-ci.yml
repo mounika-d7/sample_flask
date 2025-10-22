@@ -4,8 +4,8 @@ stages:
 deploy_to_server:
   stage: deploy
   script:
-    - ssh -o StrictHostKeyChecking=no "$SSH_USER_STAGE@$SSH_HOST_STAGE" << 'EOF'
-        cd /home/mounika/sample_flask
+    - ssh -o StrictHostKeyChecking=no "$DEPLOY_USER@$DEPLOY_HOST" << 'EOF'
+        cd "$DEPLOY_PATH"
         git pull origin main
         echo "✅ Code pulled successfully from GitLab!"
       EOF
