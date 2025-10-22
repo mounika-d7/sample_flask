@@ -2,6 +2,8 @@ stages:
   - deploy
 
 deploy_to_server:
+  tags:
+    - self-hosted
   stage: deploy
   script:
     - ssh -o StrictHostKeyChecking=no "$DEPLOY_USER@$DEPLOY_HOST" << 'EOF'
