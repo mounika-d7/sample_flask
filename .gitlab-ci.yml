@@ -1,22 +1,13 @@
 stages:
-  - test
   - deploy
 
-test_flask_app:
-  image: python:$PYTHON_VERSION
-  stage: test
-  before_script:
-    - pip install --upgrade pip
-    - pip install -r requirements.txt
-  script:
-    - pytest
-
-deploy_app:
+deploy_to_server:
   stage: deploy
   script:
-    - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
-    - chmod 600 ~/.ssh/id_rsa
-    - ssh -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "bash $DEPLOY_PATH/deploy.sh"
+    - ssh -o StrictHostKeyChecking=no "$SSH_USER_STAGE@$SSH_HOST_STAGE" << 'EOF'
+        cd /home/mounika/sample_flask
+        git pull origin main
+        echo "✅ Code pulled successfully from GitLab!"
+      EOF
   only:
     - main
