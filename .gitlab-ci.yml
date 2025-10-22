@@ -6,8 +6,8 @@ deploy_to_server:
     - self-hosted
   stage: deploy
   script:
-    - ssh -o StrictHostKeyChecking=no "$DEPLOY_USER@$DEPLOY_HOST" << 'EOF'
-        cd "$DEPLOY_PATH"
+    - ssh -o StrictHostKeyChecking=no mounika@md.lb.talentsprint.com << 'EOF'
+        cd /home/mounika/sample_flask
         git pull origin main
         echo "✅ Code pulled successfully from GitLab!"
       EOF
