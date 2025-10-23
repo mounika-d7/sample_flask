@@ -28,7 +28,7 @@ deploy_to_github_repo:
         cd $DEPLOY_PATH &&
         if [ ! -d .git ]; then
           git init &&
-          git remote add origin $GITHUB_REPO
+          git remote add origin $GITHUB_REPO;
         fi &&
         git pull origin master &&
         echo '✅ GitHub repo initialized and pulled!'"
