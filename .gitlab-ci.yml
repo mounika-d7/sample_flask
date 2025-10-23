@@ -19,7 +19,7 @@ variables:
 deploy_to_github_repo:
   stage: deploy
   only:
-    - master
+    - main
   tags:
     - self-hosted
   script:
