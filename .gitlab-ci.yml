@@ -6,7 +6,7 @@ deploy_to_server:
   tags:
     - self-hosted
   script:
-    - ssh -i /home/mounika/.ssh/id_rsa -o StrictHostKeyChecking=no mounika@md.lb.talentsprint.com "cd /home/mounika/sample_flask && git pull origin main && echo '✅ Code pulled successfully!'"
+    - ssh -i /home/gitlab-runner/.ssh/id_rsa -o StrictHostKeyChecking=no mounika@md.lb.talentsprint.com "cd /home/mounika/sample_flask && git pull origin main && echo '✅ Code pulled successfully!'"
   only:
     - main
 
