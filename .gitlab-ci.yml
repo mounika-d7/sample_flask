@@ -2,14 +2,11 @@ stages:
   - deploy
 
 deploy_to_server:
+  stage: deploy
   tags:
     - self-hosted
-  stage: deploy
   script:
-    - ssh -o StrictHostKeyChecking=no mounika@md.lb.talentsprint.com << 'EOF'
-        cd /home/mounika/sample_flask
-        git pull origin main
-        echo "✅ Code pulled successfully from GitLab!"
-      EOF
+    - ssh -i ~/.ssh/id_rsa -o StrictHostKeyChecking=no mounika@md.lb.talentsprint.com "cd /home/mounika/sample_flask && git pull origin main && echo '✅ Code pulled successfully!'"
   only:
     - main
+
