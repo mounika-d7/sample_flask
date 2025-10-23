@@ -1,36 +1,36 @@
-# stages:
-#   - deploy
-
-# deploy_to_server:
-#   stage: deploy
-#   only:
-#     - main
-#   tags:
-#     - self-hosted
-#   script:
-#     - ssh -i "$SSH_PRIVATE_KEY" -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "cd $DEPLOY_PATH && git pull origin main && echo '✅ Code pulled successfully!'"
-  
 stages:
   - deploy
 
-variables:
-  GITHUB_REPO: git@github.com:ts-tech-repo/test-git-actions.git
-
-deploy_to_github_repo:
+deploy_to_server:
   stage: deploy
   only:
     - main
   tags:
     - self-hosted
   script:
-    - ssh -i "$SSH_PRIVATE_KEY" -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "
-        mkdir -p $DEPLOY_PATH &&
-        cd $DEPLOY_PATH &&
-        if [ ! -d .git ]; then
-          git init &&
-          git remote add origin $GITHUB_REPO;
-        fi &&
-        git pull origin master &&
-        echo '✅ GitHub repo initialized and pulled!'"
+    - ssh -i "$SSH_PRIVATE_KEY" -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "cd $DEPLOY_PATH && git pull origin main && echo '✅ Code pulled successfully!'"
+  
+# stages:
+#   - deploy
+
+# variables:
+#   GITHUB_REPO: git@github.com:ts-tech-repo/test-git-actions.git
+
+# deploy_to_github_repo:
+#   stage: deploy
+#   only:
+#     - main
+#   tags:
+#     - self-hosted
+#   script:
+#     - ssh -i "$SSH_PRIVATE_KEY" -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "
+#         mkdir -p $DEPLOY_PATH &&
+#         cd $DEPLOY_PATH &&
+#         if [ ! -d .git ]; then
+#           git init &&
+#           git remote add origin $GITHUB_REPO;
+#         fi &&
+#         git pull origin master &&
+#         echo '✅ GitHub repo initialized and pulled!'"
 
 
