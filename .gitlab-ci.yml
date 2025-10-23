@@ -3,10 +3,11 @@ stages:
 
 deploy_to_server:
   stage: deploy
+  only:
+    - main
   tags:
     - self-hosted
   script:
-    - ssh -i /home/gitlab-runner/.ssh/id_rsa -o StrictHostKeyChecking=no mounika@md.lb.talentsprint.com "cd /home/mounika/sample_flask && git pull origin main && echo '✅ Code pulled successfully!'"
-  only:
-    - main
+    - ssh -i "$SSH_PRIVATE_KEY" -o StrictHostKeyChecking=no $DEPLOY_USER@$DEPLOY_HOST "cd $DEPLOY_PATH && git pull origin main && echo '✅ Code pulled successfully!'"
+  
 
